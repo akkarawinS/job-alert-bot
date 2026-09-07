@@ -1,6 +1,9 @@
 import express from "express";
+import * as cheerio from "cheerio";
+
 
 const app = express();
+
 
 app.use(express.json());
 
