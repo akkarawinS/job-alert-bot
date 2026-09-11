@@ -30,47 +30,64 @@ const $ = cheerio.load(html);
 //   });
 // });
 
+const jobs = [];
 
-$("a[id^='job-list-job-']").each((index, element) => {
+// $("a[id^='job-list-job-']").each((index, element) => {
 
-  const title = $(element)
-    .find("h2[id^='job-card-item-']")
-    .text();
+//   const title = $(element)
+//     .find("h2[id^='job-card-item-']")
+//     .text();
 
-  const company = $(element)
-    .find("h2[color='#222222']")
-    .first()
-    .text();
+//   const company = $(element)
+//     .find("h2[color='#222222']")
+//     .first()
+//     .text();
   
-  const location = $(element)
-    .find("h3[id^='location-text']")
-    .text();
+//   const location = $(element)
+//     .find("h3[id^='location-text']")
+//     .text();
   
-  const salary = $(element)
-    .find("span[id^='salary-text']")
-    .text();
+//   const salary = $(element)
+//     .find("span[id^='salary-text']")
+//     .text();
 
-  const datePost = $(element)
-    .find("span[class^='ohgq7e-0 msklqa-9 hbsTYj']")
-    .text();
+//   const datePost = $(element)
+//     .find("span[class^='ohgq7e-0 msklqa-9 hbsTYj']")
+//     .text();
 
-  const href = $(element).attr("href");
+//   const href = $(element).attr("href");
 
-  const url = new URL(href, "https://www.jobthai.com").href;
-
-
-  console.log({
-    title,
-    company,
-    location,
-    salary,
-    url,
-    datePost
-  });
-
-});
+//   const url = new URL(href, "https://www.jobthai.com").href;
 
 
+//   jobs.push({
+//     title,
+//     company,
+//     location,
+//     salary,
+//     url,
+//     datePost
+//   });
+
+
+// });
+
+// $("a[id^='job-list-job-']").each((index, element) => {
+//   console.log("INDEX:", index);
+//   console.log("ID:", $(element).attr("id"));
+//   console.log("HREF:", $(element).attr("href"));
+//   console.log("----------------");
+// });
+
+
+// console.log(jobs)
+
+// Filter Dev job
+// const developerJobs = jobs.filter(job =>
+//   job.title.toLowerCase().includes("developer")
+// );
+
+// console.log(developerJobs);
 
 
 
@@ -82,3 +99,53 @@ $("a[id^='job-list-job-']").each((index, element) => {
 
 
 // console.log(company)
+
+
+
+
+const jobs = [];
+
+$("a[id^='job-list-job-'][href*='/job/']").each((index, element) => {
+
+  const title = $(element)
+    .find("h2[id^='job-card-item-']")
+    .text()
+    .trim();
+
+  const company = $(element)
+    .find("h2[color='#222222']")
+    .first()
+    .text()
+    .trim();
+
+  const location = $(element)
+    .find("h3[id^='location-text']")
+    .text()
+    .trim();
+
+  const salary = $(element)
+    .find("span[id^='salary-text']")
+    .text()
+    .trim();
+
+  const datePost = $(element)
+    .find("span[class^='ohgq7e-0 msklqa-9 hbsTYj']")
+    .text()
+    .trim();
+
+  const href = $(element).attr("href");
+
+  const url = new URL(href, "https://www.jobthai.com").href;
+
+  jobs.push({
+    title,
+    company,
+    location,
+    salary,
+    url,
+    datePost
+  });
+
+});
+
+console.log(jobs);
