@@ -30,7 +30,6 @@ const $ = cheerio.load(html);
 //   });
 // });
 
-const jobs = [];
 
 // $("a[id^='job-list-job-']").each((index, element) => {
 
@@ -101,8 +100,6 @@ const jobs = [];
 // console.log(company)
 
 
-
-
 const jobs = [];
 
 $("a[id^='job-list-job-'][href*='/job/']").each((index, element) => {
@@ -149,3 +146,5 @@ $("a[id^='job-list-job-'][href*='/job/']").each((index, element) => {
 });
 
 console.log(jobs);
+
+
