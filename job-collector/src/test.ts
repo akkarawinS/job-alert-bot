@@ -127,17 +127,20 @@ const scrapeJobs = async (url: string): Promise<Job[]> => {
 };
 
 
-const searchUrl  = "https://www.jobthai.com/jobsearch/computer-it,web-developer";
+const searchUrl  = "https://www.jobthai.com/jobsearch/computer-it,programmer-software-engineer";
 
 const jobs = await scrapeJobs(searchUrl );
 
-console.log(`Found ${jobs.length} jobs`);
+// console.log(`Found ${jobs.length} jobs`);
 
-jobs.forEach((job, index) => {
-  console.log(`${index + 1}. ${job.title}`);
-  console.log(`   Company: ${job.company}`);
-  console.log(`   Location: ${job.location}`);
-  console.log(`   Salary: ${job.salary}`);
-  console.log(`   URL: ${job.url}`);
-  console.log(`   Posted: ${job.datePost}`);
-});
+// jobs.forEach((job, index) => {
+//   console.log(`${index + 1}. ${job.title}`);
+//   console.log(`   Company: ${job.company}`);
+//   console.log(`   Location: ${job.location}`);
+//   console.log(`   Salary: ${job.salary}`);
+//   console.log(`   URL: ${job.url}`);
+//   console.log(`   Posted: ${job.datePost}`);
+// });
+
+
+console.log(jobs[0])
