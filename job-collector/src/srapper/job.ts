@@ -1,6 +1,5 @@
 import * as cheerio from "cheerio";
 
-const urlTH = 'https://www.jobthai.com/%E0%B8%AB%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99/%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%84%E0%B8%AD%E0%B8%97%E0%B8%B5,%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%A3%E0%B9%8C-software-engineer'
 
 
 // const response = await fetch(urlTH);
@@ -67,7 +66,7 @@ interface Job {
   datePost: string;
 }
 
-const scrapeJobs = async (url: string): Promise<Job[]> => {
+export const scrapeJobs = async (url: string): Promise<Job[]> => {
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -126,18 +125,21 @@ const scrapeJobs = async (url: string): Promise<Job[]> => {
   return jobs;
 };
 
+// const urlTH = 'https://www.jobthai.com/%E0%B8%AB%E0%B8%B2%E0%B8%87%E0%B8%B2%E0%B8%99/%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%84%E0%B8%AD%E0%B8%97%E0%B8%B5,%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%A3%E0%B9%8C-software-engineer'
+// const searchUrl  = "https://www.jobthai.com/jobsearch/computer-it,programmer-software-engineer";
 
-const searchUrl  = "https://www.jobthai.com/jobsearch/computer-it,web-developer";
+// const jobs = await scrapeJobs(searchUrl );
 
-const jobs = await scrapeJobs(searchUrl );
+// // console.log(`Found ${jobs.length} jobs`);
 
-console.log(`Found ${jobs.length} jobs`);
+// // jobs.forEach((job, index) => {
+// //   console.log(`${index + 1}. ${job.title}`);
+// //   console.log(`   Company: ${job.company}`);
+// //   console.log(`   Location: ${job.location}`);
+// //   console.log(`   Salary: ${job.salary}`);
+// //   console.log(`   URL: ${job.url}`);
+// //   console.log(`   Posted: ${job.datePost}`);
+// // });
 
-jobs.forEach((job, index) => {
-  console.log(`${index + 1}. ${job.title}`);
-  console.log(`   Company: ${job.company}`);
-  console.log(`   Location: ${job.location}`);
-  console.log(`   Salary: ${job.salary}`);
-  console.log(`   URL: ${job.url}`);
-  console.log(`   Posted: ${job.datePost}`);
-});
+
+// console.log(jobs[0])
