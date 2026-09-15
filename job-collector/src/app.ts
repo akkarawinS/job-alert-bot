@@ -1,9 +1,9 @@
 import express from "express";
-import * as cheerio from "cheerio";
-
+import { router as apiRoutes } from './routes/job.routes.js'
 
 const app = express();
 
+app.use('/api', apiRoutes);
 
 app.use(express.json());
 
@@ -11,6 +11,7 @@ app.get("/", (req, res) => {
   res.json({ message: "Hello World" });
 });
 
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
-});
+
+app.listen(process.env.PORT, () => {
+  console.log(`Server running on port ${process.env.PORT}`)
+})
