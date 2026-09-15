@@ -1,5 +1,7 @@
+import "dotenv/config";
 import express from "express";
 import { router as apiRoutes } from './routes/job.routes.js'
+
 
 const app = express();
 
@@ -15,3 +17,4 @@ app.get("/", (req, res) => {
 app.listen(process.env.PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`)
 })
+
