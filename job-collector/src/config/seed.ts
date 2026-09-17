@@ -30,7 +30,8 @@ const seedJobs = jobs.map((job: any) => ({
 const { data, error } = await supabase
   .from("jobs")
   .upsert(seedJobs, {
-    onConflict: "jobId"
+    onConflict: "jobId",
+    ignoreDuplicates: true
   })
   .select();
 
