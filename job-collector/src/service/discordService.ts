@@ -19,7 +19,7 @@ export const sendJobNotification = async (job: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            content: `🔔 **New Job!**
+            content: `🔔 **New Job Alert!**
 
 **${job.title}**
 🏢 ${job.company}
