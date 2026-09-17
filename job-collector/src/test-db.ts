@@ -16,7 +16,7 @@ const supabase = createClient(
 const { data, error } = await supabase
   .from("jobs")
   .insert({
-    id: "1",
+    id: "2",
     title: "Test Developer",
     company: "Test Company",
     location: "Bangkok",
