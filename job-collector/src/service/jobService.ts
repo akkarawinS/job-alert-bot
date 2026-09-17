@@ -1,8 +1,9 @@
 import { supabase } from "../config/supabase.js";
 import { scrapeJobs } from "../srapper/job.js";
+import { sendJobNotification } from "./discordService.js";
 
 export const syncJobs = async () => {
-    
+
     const searchUrl = process.env.URL;
 
     if (!searchUrl) {
@@ -46,5 +47,19 @@ export const syncJobs = async () => {
         }
 
         console.log(`New job: ${job.jobId}`);
+
+        await sendJobNotification(job);
+
+        const { error: updateError } = await supabase
+            .from("jobs")
+            .update({
+                notified: true,
+                notified_at: new Date().toISOString()
+            })
+            .eq("jobId", job.jobId);
+
+        if (updateError) {
+            throw updateError;
+        }
     }
 };
