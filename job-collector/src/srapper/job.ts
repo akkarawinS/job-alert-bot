@@ -58,6 +58,7 @@ import * as cheerio from "cheerio";
 // console.log(jobs);
 
 interface Job {
+  jobId: string;
   title: string;
   company: string;
   location: string;
@@ -112,7 +113,12 @@ export const scrapeJobs = async (url: string): Promise<Job[]> => {
 
     const url = new URL(href, "https://www.jobthai.com").href;
 
+    const jobId = url.split("/").pop();
+
+    if (!jobId) return;
+
     jobs.push({
+      jobId,
       title,
       company,
       location,
