@@ -15,7 +15,17 @@ const supabase = createClient(
 
 const { data, error } = await supabase
   .from("jobs")
-  .select("*");
+  .insert({
+    id: "1",
+    title: "Test Developer",
+    company: "Test Company",
+    location: "Bangkok",
+    salary: "30,000 THB",
+    url: "https://example.com",
+    date_post: "Sep 16, 2026"
+  })
+  .select();
 
 console.log("data:", data);
 console.log("error:", error);
+
