@@ -2,6 +2,7 @@ import { supabase } from "../config/supabase.js";
 import { scrapeJobs } from "../srapper/job.js";
 import { sendJobNotification } from "./discordService.js";
 
+
 export const syncJobs = async () => {
 
     const searchUrl = process.env.URL;
