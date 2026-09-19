@@ -1,41 +1,54 @@
-// export const sendJobNotification = async (job: {
-//     jobId: string;
-//     title: string;
-//     company: string;
-//     location: string;
-//     salary: string;
-//     url: string;
-// }) => {
+const createJobEmbed = (job: {
+    jobId: string;
+    title: string;
+    company: string;
+    location: string;
+    salary: string;
+    url: string;
+    datePost: string;
+    logo: string;
+}) => {
+    return {
+        description: `**${job.title}**`,
 
-//     const webhookUrl = process.env.DISCORD_WEBHOOK;
+        ...(job.logo
+            ? {
+                thumbnail: {
+                    url: job.logo
+                }
+            }
+            : {}),
 
-//     if (!webhookUrl) {
-//         throw new Error("Discord webhook URL is not defined");
-//     }
+        fields: [
+            {
+                name: "🏢 Company",
+                value: job.company || "Not specified",
+                inline: true
+            },
+            {
+                name: "📍 Location",
+                value: job.location || "Not specified",
+                inline: true
+            },
+            {
+                name: "💰 Salary",
+                value: job.salary || "Not specified",
+                inline: true
+            },
+            {
+                name: "\u200B",
+                value: `[🔗 View Job](${job.url})`,
+                inline: false
+            }
+        ],
 
-//     const response = await fetch(webhookUrl, {
-//         method: "POST",
-//         headers: {
-//             "Content-Type": "application/json"
-//         },
-//         body: JSON.stringify({
-//             content: `🔔 **New Job Alert!**
+        footer: {
+            text: `Job ID: ${job.jobId}`
+        },
 
-// **${job.title}**
-// 🏢 ${job.company}
-// 📍 ${job.location || "Not specified"}
-// 💰 ${job.salary || "Not specified"}
-
-// 🔗 ${job.url}`
-//         })
-//     });
-
-//     if (!response.ok) {
-//         throw new Error(
-//             `Discord webhook failed: ${response.status}`
-//         );
-//     }
-// };
+        timestamp: new Date().toISOString()
+    };
+};
 
 
 export const sendJobNotification = async (job: {
@@ -46,6 +59,7 @@ export const sendJobNotification = async (job: {
     salary: string;
     url: string;
     datePost: string;
+    logo: string;
 }) => {
 
     const webhookUrl = process.env.DISCORD_WEBHOOK;
@@ -54,6 +68,8 @@ export const sendJobNotification = async (job: {
         throw new Error("Discord webhook URL is not defined");
     }
 
+    const embed = createJobEmbed(job);
+
     const response = await fetch(webhookUrl, {
         method: "POST",
         headers: {
@@ -61,39 +77,7 @@ export const sendJobNotification = async (job: {
         },
         body: JSON.stringify({
             username: "Job Collector",
-
-            embeds: [
-                {
-                    title: "🔔 New Job Found!",
-                    description: `**${job.title}**`,
-
-                    url: job.url,
-
-                    fields: [
-                        {
-                            name: "🏢 Company",
-                            value: job.company || "Not specified",
-                            inline: true
-                        },
-                        {
-                            name: "📍 Location",
-                            value: job.location || "Not specified",
-                            inline: true
-                        },
-                        {
-                            name: "💰 Salary",
-                            value: job.salary || "Not specified",
-                            inline: true
-                        }
-                    ],
-
-                    footer: {
-                        text: `Job ID: ${job.jobId}`
-                    },
-
-                    timestamp: new Date().toISOString()
-                }
-            ]
+            embeds: [embed]
         })
     });
 
