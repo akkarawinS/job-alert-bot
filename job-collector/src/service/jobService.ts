@@ -49,7 +49,7 @@ export const syncJobs = async () => {
 
         console.log(`New job: ${job.jobId}`);
 
-        await sendJobNotification(job);
+        await sendJobNotification({ ...job, logo: job.logo ?? "" });
 
         const { error: updateError } = await supabase
             .from("jobs")
