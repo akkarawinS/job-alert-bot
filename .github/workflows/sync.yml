@@ -2,7 +2,7 @@ name: Job Sync
 
 on:
   schedule:
-    - cron: "3,9,15,21,27,33,39,45,51,57 * * * *"
+    - cron: "*/6 * * * *"
 
   workflow_dispatch:
 
@@ -30,8 +30,7 @@ jobs:
         run: npm ci
 
       - name: Run job sync
-        run: 
-          npx tsx src/sync.ts
+        run: npx tsx src/sync.ts
         env:
           URL: ${{ secrets.URL }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
