@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check Discord secret
+      - name: Run job sync
         run: |
           if [ -z "$DISCORD_WEBHOOK_URL" ]; then
             echo "DISCORD_WEBHOOK_URL is missing"
@@ -37,14 +37,10 @@ jobs:
           else
             echo "DISCORD_WEBHOOK_URL exists"
           fi
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
-      - name: Run job sync
-        run: npx tsx src/sync.ts
+          npx tsx src/sync.ts
         env:
           URL: ${{ secrets.URL }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          PORT: ${{secrets.PORT}}
