@@ -30,14 +30,7 @@ jobs:
         run: npm ci
 
       - name: Run job sync
-        run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
-            echo "DISCORD_WEBHOOK_URL is missing"
-            exit 1
-          else
-            echo "DISCORD_WEBHOOK_URL exists"
-          fi
-
+        run: 
           npx tsx src/sync.ts
         env:
           URL: ${{ secrets.URL }}
