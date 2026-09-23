@@ -1,6 +1,11 @@
 import "dotenv/config";
 import { syncJobs } from "./service/jobService.js";
 
+console.log(
+    "Discord env exists:",
+    Boolean(process.env.DISCORD_WEBHOOK_URL)
+);
+
 try {
     await syncJobs();
 
