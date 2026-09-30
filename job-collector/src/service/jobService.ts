@@ -13,6 +13,8 @@ export const syncJobs = async () => {
 
     const jobs = await scrapeJobs(searchUrl);
 
+    let newJobCount = 0;
+
     for (const job of jobs) {
 
         const { data: existingJob, error } = await supabase
@@ -47,6 +49,8 @@ export const syncJobs = async () => {
             throw insertError;
         }
 
+        newJobCount++;
+
         console.log(`New job: ${job.jobId}`);
 
         await sendJobNotification({ ...job, logo: job.logo ?? "" });
@@ -63,4 +67,10 @@ export const syncJobs = async () => {
             throw updateError;
         }
     }
+
+    if (newJobCount === 0) {
+        console.log("Scan completed: No new jobs found.");
+
+    }
+
 };
