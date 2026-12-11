@@ -1,5 +1,4 @@
 import * as cheerio from "cheerio";
-import e from "express";
 
 
 interface Job {
