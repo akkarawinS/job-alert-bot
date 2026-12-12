@@ -4,7 +4,7 @@ Job Alert Bot collects job listings from [JobThai](https://www.jobthai.com/) and
 
 ## Discord notification preview
 
-![Job Alert Bot notification in a Discord channel](docs/images/discord-job-alert.png)
+![Job Alert Bot notification in a Discord channel](docs/images/job_alert_blurred.png)
 
 ## How it works
 
