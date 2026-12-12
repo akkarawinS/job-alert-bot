@@ -2,6 +2,10 @@
 
 Job Alert Bot collects job listings from [JobThai](https://www.jobthai.com/) and posts job alerts to Discord. It parses listing pages with Cheerio and stores job records in Supabase.
 
+## Discord notification preview
+
+![Job Alert Bot notification in a Discord channel](docs/images/job_alert_blurred.png)
+
 ## How it works
 
 1. The collector fetches JobThai listing pages and parses the HTML with Cheerio.
