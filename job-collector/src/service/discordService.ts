@@ -62,7 +62,7 @@ export const sendJobNotification = async (job: {
     logo: string;
 }) => {
 
-    const webhookUrl = process.env.DISCORD_WEBHOOK_URL ;
+    const webhookUrl = process.env.DISCORD_WEBHOOK ;
 
     if (!webhookUrl) {
         throw new Error("Discord webhook URL is not defined");

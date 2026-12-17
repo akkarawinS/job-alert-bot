@@ -13,10 +13,12 @@ interface Job {
 }
 
 
+const html = await response.text();
+
 const $ = cheerio.load(html);
 
 const cards = $("[data-job-card]");
-console.log("จำนวนการ์ดที่เจอ", cards.length);
+console.log("founded card", cards.length);
 
 cards.slice(0, 3).each((_index, element) => {
   const card = $(element);
