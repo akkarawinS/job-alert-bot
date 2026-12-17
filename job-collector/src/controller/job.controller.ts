@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { scrapeJobs } from '../srapper/job.js'
+import { scrapeJobs } from '../srapper/jobthai.scraper.js'
 
 
 export const getJobs = async (req: Request, res: Response) => {

@@ -1,5 +1,5 @@
 import { supabase } from "../config/supabase.js";
-import { scrapeJobs } from "../srapper/job.js";
+import { scrapeJobs } from "../srapper/jobthai.scraper.js";
 import { sendJobNotification } from "./discordService.js";
 
 
